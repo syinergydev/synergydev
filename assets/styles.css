@@ -796,3 +796,12 @@ body:has(.top nav.open) .wa-float,body:has(.top nav.open) .fab{display:none !imp
 .home .top:not(.solid):not(:has(nav.open)) .menu-toggle{background:transparent;border-color:rgba(255,255,255,.4)}
 @media (max-width:700px){.hero-dots{justify-content:flex-start;padding-left:16px}.home .hero .kicker{font-size:.7rem;letter-spacing:.1em}}
 @media (min-width:1px){.home .top:not(.solid):not(:has(nav.open)) [class*="lang"],.home .top:not(.solid):not(:has(nav.open)) [class*="lang"] *{color:#fff}}
+
+/* Foto di dalam hero halaman, KSP, testimoni */
+.home .page-head{padding-top:clamp(150px,18vw,200px);padding-bottom:64px;min-height:62vh}
+.hero-slides.page-bg img:first-child{transform:none;object-position:center}
+.pf-item.pf-w12{grid-column:1/-1}
+.ksp-shot figure{max-width:1000px;margin:0 auto}
+.ksp-shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-lg)}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px}
+.testi blockquote{margin:0;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);display:grid;gap:8px}
