@@ -41,7 +41,10 @@ for (const page of pages) {
   if (r.startsWith('google')) continue;
   if (lang !== (isEn ? 'en' : 'id') && r !== '404.html') { console.log('LANG   ' + r + ' lang=' + lang); warn++; }
   if (r !== '404.html' && !/rel="canonical"/.test(html)) { console.log('CANON  ' + r); warn++; }
-  if (r !== '404.html' && !/hreflang="en"/.test(html)) { console.log('HREFLANG ' + r); warn++; }
+  if (r !== '404.html') {
+    const needEn = isEn || existsSync(join(root, 'en', r));
+    if (needEn && !/hreflang="en"/.test(html)) { console.log('HREFLANG ' + r); warn++; }
+  }
   const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   if (!t || t.length > 70) { console.log('TITLE  ' + r + ' (' + t.length + ')'); warn++; }
   for (const img of html.match(/<img\b[^>]*>/g) || []) {
