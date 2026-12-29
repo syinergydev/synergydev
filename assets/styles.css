@@ -812,3 +812,24 @@ body:has(.top nav.open) .wa-float,body:has(.top nav.open) .fab{display:none !imp
 .sd-crumb a{color:var(--mute);text-decoration:none}
 .sd-crumb a:hover{color:var(--accent)}
 .sd-crumb [aria-current="page"]{color:var(--ink-2);font-weight:600}
+
+/* === revisi v17 === */
+.pill,.nav-cta .pill{white-space:nowrap}
+@media (min-width:621px) and (max-width:960px){
+  .layanan .split{grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .layanan .side-media{aspect-ratio:4/5}
+}
+@media (max-width:620px){
+  .layanan .split{grid-template-columns:1fr;gap:20px}
+  .layanan .side-media{aspect-ratio:16/10}
+  .layanan .list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 16px 14px;margin:0 -16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .layanan .list::-webkit-scrollbar{display:none}
+  .layanan .list li{flex:0 0 80%;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:22px 18px 22px 56px;background:var(--paper,#fff)}
+  .layanan .list li::before{left:18px;top:24px}
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 16px 14px;margin:0 -16px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .steps li{flex:0 0 80%;scroll-snap-align:start}
+  .pf-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:14px;scrollbar-width:none}
+  .pf-grid::-webkit-scrollbar{display:none}
+  .pf-grid>.blog-card{flex:0 0 84%;scroll-snap-align:start}
+}
