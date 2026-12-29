@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://syinergydev.work.gd/sitemap.xml
+Sitemap: https://syinergydev.my.id/sitemap.xml
