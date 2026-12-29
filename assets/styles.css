@@ -870,3 +870,32 @@ body:has(.top nav.open) .wa-float,body:has(.top nav.open) .fab{display:none !imp
   .foot{grid-template-columns:1.2fr 1fr 1fr}
   .svc-fig{aspect-ratio:21/8}
 }
+
+/* === revisi v19 === */
+/* Split 50/50: foto diam, teks bisa digulir naik-turun */
+.layanan .split,#tentang .split{align-items:stretch}
+.split>.side-media{order:-1}
+.split>.side-body{order:1}
+@media (min-width:961px){
+  .layanan .split,#tentang .split{grid-template-columns:1fr 1fr;height:clamp(520px,74vh,700px);gap:clamp(32px,4vw,64px)}
+  .split>.side-media{height:100%;aspect-ratio:auto;position:relative}
+  .split>.side-media img{height:100%}
+  .split>.side-body{max-height:100%;overflow-y:auto;padding-right:12px}
+}
+@media (min-width:621px) and (max-width:960px){
+  .layanan .split,#tentang .split{grid-template-columns:1fr 1fr;height:clamp(460px,64vh,580px);gap:28px}
+  .split>.side-media{height:100%;aspect-ratio:auto}
+  .split>.side-media img{height:100%}
+  .split>.side-body{max-height:100%;overflow-y:auto;padding-right:8px}
+}
+@media (max-width:620px){
+  .layanan .split,#tentang .split{grid-template-columns:1fr;height:auto;gap:20px}
+  .split>.side-media{height:38vh;min-height:220px;aspect-ratio:auto}
+  .split>.side-media img{height:100%}
+  .split>.side-body{max-height:none;overflow:visible}
+}
+/* CTA dengan foto yang sama di semua halaman */
+.cta.cta--photo{background-color:var(--ink-deep);background-image:linear-gradient(90deg,rgba(8,18,38,.97) 0%,rgba(8,18,38,.9) 46%,rgba(8,18,38,.35) 100%),url('foto/meja-kerja.webp');background-size:cover;background-position:center right;background-repeat:no-repeat}
+@media (max-width:620px){.cta.cta--photo{background-image:linear-gradient(180deg,rgba(8,18,38,.93),rgba(8,18,38,.95)),url('foto/meja-kerja.webp');background-position:center}}
+/* Ukuran judul halaman seragam */
+.page-head{min-height:clamp(300px,42vh,440px);display:flex;align-items:center}
