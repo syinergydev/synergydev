@@ -233,3 +233,12 @@
     });
   });
 })();
+
+/* Submenu HP: bisa dibuka dan ditutup */
+document.querySelectorAll('#mainNav .dd').forEach(function(dd){
+  var b=document.createElement('button'),en=document.documentElement.lang==='en';
+  b.type='button';b.className='sub-btn';b.setAttribute('aria-expanded','false');
+  b.setAttribute('aria-label',(en?'Toggle submenu ':'Buka/tutup submenu ')+dd.querySelector('a').textContent);
+  b.addEventListener('click',function(e){e.stopPropagation();b.setAttribute('aria-expanded',dd.classList.toggle('sub-open'))});
+  dd.insertBefore(b,dd.querySelector('.dd-menu'));
+});
